@@ -20,6 +20,21 @@ spec:
           image: 192.168.15.70:3000/forgejo_admin/backstage:latest
           ports:
             - containerPort: 7007
+          env:
+            - name: POSTGRES_HOST
+              value: backstage-postgres
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: backstage-postgres-credentials
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: backstage-postgres-credentials
+                  key: password
           resources:
             requests:
               memory: "512Mi"

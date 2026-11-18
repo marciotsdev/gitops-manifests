@@ -4,3 +4,7 @@ resources:
   - namespace.yaml
   - deployment.yaml
   - service.yaml
+  - postgres-pvc.yaml
+  - postgres-deployment.yaml
+  - postgres-service.yaml
+  - ingress.yaml

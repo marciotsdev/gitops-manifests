@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backstage
+  namespace: backstage
+spec:
+  # Traefik vem junto do k3s por padrao (nao desabilitamos na instalacao).
+  ingressClassName: traefik
+  # Sem "secretName" -- o Traefik cai pro certificado default dele
+  # (autoassinado). O navegador vai reclamar de "inseguro", mas funciona,
+  # e resolve o problema real do crypto.randomUUID exigir contexto seguro
+  # fora de localhost (mesmo motivo do Caddy no homelab-iac antigo).
+  tls:
+    - hosts:
+        - backstage.lab.local
+  rules:
+    - host: backstage.lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backstage
+                port:
+                  number: 7007
