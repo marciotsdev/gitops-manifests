@@ -4,7 +4,11 @@ metadata:
   name: backstage
   namespace: backstage
 spec:
-  replicas: 1
+  # 3 replicas -- so fica seguro com o Postgres real (KeyStore da auth
+  # plugin agora e compartilhado via banco, confirmado no log "Configuring
+  # 'database' as KeyStore provider"; com sqlite :memory: cada replica teria
+  # suas proprias chaves de assinatura, isoladas e inconsistentes entre si).
+  replicas: 3
   selector:
     matchLabels:
       app: backstage
