@@ -52,6 +52,15 @@ spec:
                 secretKeyRef:
                   name: backstage-keycloak-credentials
                   key: client-secret
+            # Sem isso, o backend nunca liga o middleware de sessao
+            # (express-session) e o fluxo OIDC falha com "authentication
+            # requires session support" (500) -- achado real em 2026-12-13,
+            # so aparece clicando "Sign in" de verdade no navegador.
+            - name: AUTH_SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: backstage-keycloak-credentials
+                  key: session-secret
           resources:
             requests:
               memory: "512Mi"
