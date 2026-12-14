@@ -12,4 +12,4 @@ images:
   - name: 192.168.15.70:3000/forgejo_admin/backstage
     newName: 192.168.15.70:3000/forgejo_admin/backstage
     newTag: latest
-    digest: sha256:2f1b4e84e9fed6f45bf01e58b6101f1d08da8b7b75ec7ec52f2d8195a9d87240
+    digest: sha256:cd5ee3cde6e8a510676f4bd6897db51d352a37f558c9b98f6ca1d97e1bab3855
