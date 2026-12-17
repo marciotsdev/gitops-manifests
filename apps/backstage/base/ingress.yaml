@@ -6,13 +6,16 @@ metadata:
 spec:
   # Traefik vem junto do k3s por padrao (nao desabilitamos na instalacao).
   ingressClassName: traefik
-  # Sem "secretName" -- o Traefik cai pro certificado default dele
-  # (autoassinado). O navegador vai reclamar de "inseguro", mas funciona,
-  # e resolve o problema real do crypto.randomUUID exigir contexto seguro
-  # fora de localhost (mesmo motivo do Caddy no homelab-iac antigo).
+  # secretName gerenciado pelo cert-manager (Certificate backstage-tls,
+  # manifests/platform-backstage/cert-manager/certificates.yaml) --
+  # certificado real, assinado pela CA do Infisical, decisao de 17/12.
+  # Antes caia pro certificado default/efemero do Traefik -- resolvia o
+  # crypto.randomUUID exigir contexto seguro, mas travava os assets
+  # estaticos no navegador (sem autoridade confiavel).
   tls:
     - hosts:
         - backstage.lab.local
+      secretName: backstage-tls
   rules:
     - host: backstage.lab.local
       http:
